@@ -3,8 +3,9 @@ void setup() {
 pinMode(12,OUTPUT);//TRIG
 pinMode(10,INPUT);//ECHO
 pinMode(7,OUTPUT);//LED
+Serial.begin(9600);
 }
-long threshold = 1200;
+long threshold = 20;
 
 void loop() {
   // put your main code here, to run repeatedly:
@@ -15,8 +16,9 @@ digitalWrite(12,HIGH);
 delayMicroseconds(10);
 digitalWrite(12,LOW);
  long duration = pulseIn(10,HIGH);
+ int distance = (duration*0.034)/2;
 
- if(duration < threshold)
+ if(distance < threshold)
  {
   digitalWrite(7,HIGH);
  }
@@ -24,5 +26,8 @@ digitalWrite(12,LOW);
  {
   digitalWrite(7,LOW);
  }
+ Serial.print("Distance: ");
+ Serial.print(distance);
+ Serial.println(" cm");
 delay(100);
 }
